@@ -1,0 +1,18 @@
+Public Class Form1
+    Dim startButon As Button
+    Sub makeButton()
+        startButon = New Button
+        startButon.Height = 90
+        startButon.Width = 160
+        startButon.Top = 200
+        startButon.Left = 200
+        startButon.Text = "Click me"
+        startButon.BackColor = ColorTranslator.FromHtml("#43291f")
+        startButon.ForeColor = ColorTranslator.FromHtml("#f4f0bb")
+        Me.Controls.Add(startButon)
+
+    End Sub
+    Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        makeButton()
+    End Sub
+End Class
