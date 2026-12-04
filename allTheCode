@@ -4,6 +4,7 @@ Imports System.Transactions
 Public Class Form1
     Dim randomNumberCount As Integer = 0
     Dim startButon As Button
+    Dim randomNumbers As New List(Of Integer)
     Sub buttonEvent()
         'This will execute when the button is clicked
         randomNumberCount = InputBox("Enter a Number", "Number Please", "0")
