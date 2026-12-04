@@ -1,5 +1,14 @@
+Imports System.Transactions
+
+
 Public Class Form1
+    Dim randomNumberCount As Integer = 0
     Dim startButon As Button
+    Sub buttonEvent()
+        'This will execute when the button is clicked
+        randomNumberCount = InputBox("Enter a Number", "Number Please", "0")
+        Me.Text = randomNumberCount
+    End Sub
     Sub makeButton()
         startButon = New Button
         startButon.Height = 90
@@ -10,7 +19,7 @@ Public Class Form1
         startButon.BackColor = ColorTranslator.FromHtml("#43291f")
         startButon.ForeColor = ColorTranslator.FromHtml("#f4f0bb")
         Me.Controls.Add(startButon)
-
+        AddHandler startButon.Click, AddressOf buttonEvent
     End Sub
     Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         makeButton()
