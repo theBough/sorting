@@ -1,10 +1,21 @@
 Imports System.Transactions
-
-
 Public Class Form1
     Dim randomNumberCount As Integer = 0
     Dim startButon As Button
+    Dim myLabel As Label
     Dim randomNumbers As New List(Of Integer)
+    Sub makeLabel()
+        myLabel = New Label
+        myLabel.Height = 90
+        myLabel.Width = 160
+        myLabel.Top = 300
+        myLabel.Left = 200
+        myLabel.Text = "numbers..."
+        myLabel.BackColor = ColorTranslator.FromHtml("#43291f")
+        myLabel.ForeColor = ColorTranslator.FromHtml("#f4f0bb")
+        Me.Controls.Add(myLabel)
+
+    End Sub
     Sub buttonEvent()
         'This will execute when the button is clicked
         randomNumberCount = InputBox("Enter a Number", "Number Please", "0")
@@ -24,5 +35,7 @@ Public Class Form1
     End Sub
     Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         makeButton()
+        makeLabel()
     End Sub
+
 End Class
