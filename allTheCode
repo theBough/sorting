@@ -19,7 +19,15 @@ Public Class Form1
     Sub buttonEvent()
         'This will execute when the button is clicked
         randomNumberCount = InputBox("Enter a Number", "Number Please", "0")
-        Me.Text = randomNumberCount
+        Dim r As New Random
+        'This loop will generate random numbers
+        'and add them to our list
+        For i As Integer = 0 To randomNumberCount
+            randomNumbers.Add(r.Next(1, 101))
+        Next
+        'print the random numbers to our label.
+        myLabel.Text = randomNumbers(0)
+
     End Sub
     Sub makeButton()
         startButon = New Button
