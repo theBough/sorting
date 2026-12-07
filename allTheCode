@@ -1,49 +1,88 @@
-Imports System.Transactions
+Imports Microsoft.VisualBasic.ApplicationServices
+Imports System.Drawing.Text
+Imports System.Runtime.CompilerServices
+Imports System.Security.AccessControl
+
 Public Class Form1
-    Dim randomNumberCount As Integer = 0
-    Dim startButon As Button
-    Dim myLabel As Label
-    Dim randomNumbers As New List(Of Integer)
-    Sub makeLabel()
-        myLabel = New Label
-        myLabel.Height = 90
-        myLabel.Width = 160
-        myLabel.Top = 300
-        myLabel.Left = 200
-        myLabel.Text = "numbers..."
-        myLabel.BackColor = ColorTranslator.FromHtml("#43291f")
-        myLabel.ForeColor = ColorTranslator.FromHtml("#f4f0bb")
-        Me.Controls.Add(myLabel)
-
+#Region "Variables"
+    Dim blankSpaces As String
+    Dim title, blanks As Label
+    Dim wrongSequence As PictureBox
+    Dim randomWord As Button
+    Dim pfc As New PrivateFontCollection
+    Dim secretWords(5) As String
+    Dim ultimateSecretWord As String
+    Dim r As New Random
+#End Region
+#Region "Design"
+    Sub makeBlanks()
+        blanks = New Label
+        With blanks
+            .Top = 300
+            .Left = 20
+            .Height = 50
+            .Text = ultimateSecretWord
+        End With
+        Me.Controls.Add(blanks)
     End Sub
-    Sub buttonEvent()
-        'This will execute when the button is clicked
-        randomNumberCount = InputBox("Enter a Number", "Number Please", "0")
-        Dim r As New Random
-        'This loop will generate random numbers
-        'and add them to our list
-        For i As Integer = 0 To randomNumberCount
-            randomNumbers.Add(r.Next(1, 101))
+    Sub buttonHandler(sender As Object, e As EventArgs)
+        'This code executes when they press randomWord button
+        Dim randomNumber As Integer = r.Next(0, secretWords.Length - 1)
+        ultimateSecretWord = secretWords(randomNumber)
+        For i As Integer = 0 To ultimateSecretWord.Length
+            blankSpaces &= "-"
         Next
-        'print the random numbers to our label.
-        myLabel.Text = randomNumbers(0)
 
+        makeBlanks()
+    End Sub
+    Sub loadWords()
+        secretWords(0) = "xray"
+        secretWords(1) = "phlegm"
+        secretWords(2) = "You want the truth"
+        secretWords(3) = "bologna"
+        secretWords(4) = "To infinity and beyond"
     End Sub
     Sub makeButton()
-        startButon = New Button
-        startButon.Height = 90
-        startButon.Width = 160
-        startButon.Top = 200
-        startButon.Left = 200
-        startButon.Text = "Click me"
-        startButon.BackColor = ColorTranslator.FromHtml("#43291f")
-        startButon.ForeColor = ColorTranslator.FromHtml("#f4f0bb")
-        Me.Controls.Add(startButon)
-        AddHandler startButon.Click, AddressOf buttonEvent
+        randomWord = New Button
+        randomWord.Width = 100
+        randomWord.Height = 100
+        randomWord.Top = 400
+        randomWord.Left = 150
+        randomWord.Text = "New Word"
+        Me.Controls.Add(randomWord)
+        AddHandler randomWord.Click, AddressOf buttonHandler
     End Sub
-    Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+    Sub makePicture()
+        wrongSequence = New PictureBox
+        wrongSequence.Width = 100
+        wrongSequence.Height = 100
+        wrongSequence.Top = 100
+        wrongSequence.Left = 100
+        wrongSequence.Image = Image.FromFile("bird1.jpg")
+        wrongSequence.SizeMode = PictureBoxSizeMode.StretchImage
+        Me.Controls.Add(wrongSequence)
+    End Sub
+    Sub makeTitle()
+        title = New Label
+        title.Top = 20
+        title.Left = 20
+        title.Width = Me.Width
+        title.Height = 50
+        title.Text = "New Game"
+        title.BackColor = Color.FromArgb(167, 201, 87)
+        title.ForeColor = Color.FromArgb(242, 232, 207)
+        pfc.AddFontFile("Mogra-Regular.ttf")
+        title.Font = New Font(pfc.Families(0), 40)
+        Me.Controls.Add(title)
+    End Sub
+    Sub startUp()
+        makeTitle()
+        makePicture()
         makeButton()
-        makeLabel()
+        loadWords()
     End Sub
-
+#End Region
+    Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        startUp()
+    End Sub
 End Class
