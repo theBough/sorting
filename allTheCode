@@ -11,6 +11,8 @@ Public Class Form1
         myLabel.Top = 300
         myLabel.Left = 200
         myLabel.Text = "numbers..."
+        myLabel.Font = New Font("arial", 40)
+        myLabel.AutoSize = True
         myLabel.BackColor = ColorTranslator.FromHtml("#43291f")
         myLabel.ForeColor = ColorTranslator.FromHtml("#f4f0bb")
         Me.Controls.Add(myLabel)
@@ -22,11 +24,13 @@ Public Class Form1
         Dim r As New Random
         'This loop will generate random numbers
         'and add them to our list
-        For i As Integer = 0 To randomNumberCount
+        For i As Integer = 0 To randomNumberCount - 1
             randomNumbers.Add(r.Next(1, 101))
+        Next i
+        For j = 0 To randomNumbers.Count - 1
+            myLabel.Text &= randomNumbers(j) & " "
         Next
-        'print the random numbers to our label.
-        myLabel.Text = randomNumbers(0)
+
 
     End Sub
     Sub makeButton()
