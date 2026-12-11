@@ -1,84 +1,113 @@
-Imports System.Transactions
+Imports Microsoft.VisualBasic.ApplicationServices
+Imports System.Drawing.Text
+Imports System.Runtime.CompilerServices
+Imports System.Security.AccessControl
+
 Public Class Form1
-    Dim randomNumberCount As Integer = 0
-    Dim startButon, sort As Button
-    Dim myLabel As Label
-    Dim randomNumbers As New List(Of Integer)
-    Function returnMin(startPoint As Integer)
-        'This function will return the location of the smallest
-        'number in an array, starting at a given point.
-        Dim min As Integer = 999999999
-        For k = startPoint To randomNumberCount - 1
-            If randomNumbers(k) < min Then
-                min = randomNumbers(k)
+#Region "Variables"
+    Dim blankSpaces As String
+    Dim title, blanks As Label
+    Dim wrongSequence As PictureBox
+    Dim randomWord, guess As Button
+    Dim pfc As New PrivateFontCollection
+    Dim secretWords(5) As String
+    Dim ultimateSecretWord As String
+    Dim r As New Random
+    Dim wrongGuess As Integer = 0
+#End Region
+#Region "Design"
+    Sub guessHandler()
+        Dim guess As Char = InputBox("Enter a letter.", "Guess Letter", "type letter here")
+
+        wrongGuess += 1
+        wrongSequence.Image = Image.FromFile("pictures\pic" & wrongGuess & ".png")
+    End Sub
+    Sub makeBlanks()
+        blanks = New Label
+        pfc.AddFontFile("Mogra-Regular.ttf")
+        With blanks
+            .Top = 300
+            .Left = 20
+            .Height = 50
+            .Text = blankSpaces
+            .Font = New Font(pfc.Families(0), 40)
+            .AutoSize = True
+        End With
+        Me.Controls.Add(blanks)
+    End Sub
+    Sub buttonHandler(sender As Object, e As EventArgs)
+        'This code executes when they press randomWord button
+        Dim randomNumber As Integer = r.Next(0, secretWords.Length - 1)
+        ultimateSecretWord = secretWords(randomNumber)
+        For i As Integer = 0 To ultimateSecretWord.Length - 1
+            If Char.IsLetter(ultimateSecretWord.Substring(i)) Then
+                blankSpaces &= "-"
+            Else
+                blankSpaces &= ultimateSecretWord.Substring(i)
             End If
+
         Next
-        Return min
-    End Function
-    Sub insertionSort()
-        Dim min As Integer = randomNumbers(0)
-        'Create a For Loop
-        'start at 0
-        'End at randomNumbers.count - 1
-        'If checks if the number is < min
-        'True ->  set min to that Number
-        'False Do nothing
-
+        makeBlanks()
+        sender.hide()
     End Sub
-    Sub makeLabel()
-        myLabel = New Label
-        myLabel.Height = 90
-        myLabel.Width = 160
-        myLabel.Top = 300
-        myLabel.Left = 200
-        myLabel.Text = "numbers..."
-        myLabel.Font = New Font("arial", 40)
-        myLabel.AutoSize = True
-        myLabel.BackColor = ColorTranslator.FromHtml("#43291f")
-        myLabel.ForeColor = ColorTranslator.FromHtml("#f4f0bb")
-        Me.Controls.Add(myLabel)
-
-    End Sub
-    Sub buttonEvent()
-        'This will execute when the button is clicked
-        randomNumberCount = InputBox("Enter a Number", "Number Please", "0")
-        Dim r As New Random
-        'This loop will generate random numbers
-        'and add them to our list
-        For i As Integer = 0 To randomNumberCount - 1
-            randomNumbers.Add(r.Next(1, 101))
-        Next i
-        For j = 0 To randomNumbers.Count - 1
-            myLabel.Text &= randomNumbers(j) & " "
-        Next
-
-
+    Sub loadWords()
+        secretWords(0) = "xray"
+        secretWords(1) = "phlegm"
+        secretWords(2) = "You want the truth"
+        secretWords(3) = "bologna"
+        secretWords(4) = "To infinity and beyond"
     End Sub
     Sub makeButton()
-        startButon = New Button
-        startButon.Height = 90
-        startButon.Width = 160
-        startButon.Top = 200
-        startButon.Left = 200
-        startButon.Text = "Click me"
-        startButon.BackColor = ColorTranslator.FromHtml("#43291f")
-        startButon.ForeColor = ColorTranslator.FromHtml("#f4f0bb")
-        Me.Controls.Add(startButon)
-        AddHandler startButon.Click, AddressOf buttonEvent
-        'Create the sort Button
-        sort = New Button
-        sort.Height = 90
-        sort.Width = 160
-        sort.Top = 200
-        sort.Left = 360
-        sort.Text = "sort"
-        sort.BackColor = ColorTranslator.FromHtml("#43291f")
-        sort.ForeColor = ColorTranslator.FromHtml("#f4f0bb")
-        Me.Controls.Add(sort)
-    End Sub
-    Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        makeButton()
-        makeLabel()
-    End Sub
+        randomWord = New Button
+        randomWord.Width = 100
+        randomWord.Height = 100
+        randomWord.Top = 400
+        randomWord.Left = 150
+        randomWord.Text = "New Word"
+        Me.Controls.Add(randomWord)
+        AddHandler randomWord.Click, AddressOf buttonHandler
+        guess = New Button
+        guess.Width = 100
+        guess.Height = 100
+        guess.Top = 400
+        guess.Left = 300
+        guess.Text = "Guess a Letter"
+        Me.Controls.Add(guess)
+        AddHandler guess.Click, AddressOf guessHandler
 
+    End Sub
+    Sub makePicture()
+        wrongSequence = New PictureBox
+        wrongSequence.Width = 100
+        wrongSequence.Height = 100
+        wrongSequence.Top = 100
+        wrongSequence.Left = 100
+        wrongSequence.Image = Image.FromFile("pictures\pic0.png")
+        wrongSequence.SizeMode = PictureBoxSizeMode.StretchImage
+        Me.Controls.Add(wrongSequence)
+    End Sub
+    Sub makeTitle()
+        title = New Label
+        title.Top = 20
+        title.Left = 20
+        title.Width = Me.Width
+        title.Height = 50
+        title.Text = "New Game"
+        title.BackColor = Color.FromArgb(167, 201, 87)
+        title.ForeColor = Color.FromArgb(242, 232, 207)
+        pfc.AddFontFile("Mogra-Regular.ttf")
+        title.Font = New Font(pfc.Families(0), 40)
+        Me.Controls.Add(title)
+    End Sub
+    Sub startUp()
+        makeTitle()
+        makePicture()
+        makeButton()
+        loadWords()
+    End Sub
+#End Region
+    Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        startUp()
+        Me.Text = Char.IsLetter(" ")
+    End Sub
 End Class
