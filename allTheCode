@@ -1,9 +1,30 @@
 Imports System.Transactions
 Public Class Form1
     Dim randomNumberCount As Integer = 0
-    Dim startButon As Button
+    Dim startButon, sort As Button
     Dim myLabel As Label
     Dim randomNumbers As New List(Of Integer)
+    Function returnMin(startPoint As Integer)
+        'This function will return the location of the smallest
+        'number in an array, starting at a given point.
+        Dim min As Integer = 999999999
+        For k = startPoint To randomNumberCount - 1
+            If randomNumbers(k) < min Then
+                min = randomNumbers(k)
+            End If
+        Next
+        Return min
+    End Function
+    Sub insertionSort()
+        Dim min As Integer = randomNumbers(0)
+        'Create a For Loop
+        'start at 0
+        'End at randomNumbers.count - 1
+        'If checks if the number is < min
+        'True ->  set min to that Number
+        'False Do nothing
+
+    End Sub
     Sub makeLabel()
         myLabel = New Label
         myLabel.Height = 90
@@ -44,6 +65,16 @@ Public Class Form1
         startButon.ForeColor = ColorTranslator.FromHtml("#f4f0bb")
         Me.Controls.Add(startButon)
         AddHandler startButon.Click, AddressOf buttonEvent
+        'Create the sort Button
+        sort = New Button
+        sort.Height = 90
+        sort.Width = 160
+        sort.Top = 200
+        sort.Left = 360
+        sort.Text = "sort"
+        sort.BackColor = ColorTranslator.FromHtml("#43291f")
+        sort.ForeColor = ColorTranslator.FromHtml("#f4f0bb")
+        Me.Controls.Add(sort)
     End Sub
     Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         makeButton()
