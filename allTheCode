@@ -18,9 +18,18 @@ Public Class Form1
 #Region "Design"
     Sub guessHandler()
         Dim guess As Char = InputBox("Enter a letter.", "Guess Letter", "type letter here")
+        Dim index As Integer = ultimateSecretWord.IndexOf(guess)
+        If index > -1 Then
+            Dim chars() As Char = blankSpaces.ToCharArray()
+            chars(index) = guess
+            blankSpaces = New String(chars)
+            blanks.Text = blankSpaces
 
-        wrongGuess += 1
-        wrongSequence.Image = Image.FromFile("pictures\pic" & wrongGuess & ".png")
+        Else
+            wrongGuess += 1
+            wrongSequence.Image = Image.FromFile("pictures\pic" & wrongGuess & ".png")
+        End If
+
     End Sub
     Sub makeBlanks()
         blanks = New Label
@@ -52,10 +61,10 @@ Public Class Form1
     End Sub
     Sub loadWords()
         secretWords(0) = "xray"
-        secretWords(1) = "phlegm"
-        secretWords(2) = "You want the truth"
-        secretWords(3) = "bologna"
-        secretWords(4) = "To infinity and beyond"
+        secretWords(1) = "xray"
+        secretWords(2) = "xray"
+        secretWords(3) = "xray"
+        secretWords(4) = "xray"
     End Sub
     Sub makeButton()
         randomWord = New Button
